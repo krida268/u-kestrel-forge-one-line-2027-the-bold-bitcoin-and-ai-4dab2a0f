@@ -1,6 +1,9 @@
-import { mkdirSync, writeFileSync } from "node:fs";
-const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
-const entry =
-  "By June 2027, 1 in 5 Bitcoin transactions will be one AI agent paying another — humans become Bitcoin's minority users.";
-mkdirSync(outDir, { recursive: true });
-writeFileSync(`${outDir}/entry.txt`, entry);
+import { mkdirSync as mkDirSync, writeFileSync as putFileSync } from "node:fs";
+import { join as pathJoin } from "node:path";
+
+const callLine =
+  "By December 2027, the first AI-owned wallet enters Bitcoin's top 10 — 100,000+ BTC no human key can move.";
+
+const outFolder = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+mkDirSync(outFolder, { recursive: true });
+putFileSync(pathJoin(outFolder, "entry.txt"), callLine + "\n", "utf8");
