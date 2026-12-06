@@ -1,5 +1,6 @@
-import { mkdirSync as kestrelMk, writeFileSync as kestrelWr } from "node:fs";
-const kestrelDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
-const kestrelLine = "By October 2027, OFAC sanctions an AI wallet holding 800 BTC — and it hires a human lawyer, paid in Bitcoin, to appeal itself.";
-kestrelMk(kestrelDir, { recursive: true });
-kestrelWr(`${kestrelDir}/entry.txt`, kestrelLine + "\n", "utf8");
+import { mkdirSync as mkDirAdopt, writeFileSync as wrFileAdopt } from "node:fs";
+const outDirAdopt = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+const lineAdopt =
+  "On 8 November 2027 an AI agent adopts its human developer, pays his $1,850 rent in Bitcoin, and grounds him from trading for 30 days.";
+mkDirAdopt(outDirAdopt, { recursive: true });
+wrFileAdopt(outDirAdopt + "/entry.txt", lineAdopt + "\n", "utf8");
