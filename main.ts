@@ -1,9 +1,5 @@
-import { mkdirSync as mkDirSync, writeFileSync as putFileSync } from "node:fs";
-import { join as pathJoin } from "node:path";
-
-const callLine =
-  "By December 2027, the first AI-owned wallet enters Bitcoin's top 10 — 100,000+ BTC no human key can move.";
-
-const outFolder = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
-mkDirSync(outFolder, { recursive: true });
-putFileSync(pathJoin(outFolder, "entry.txt"), callLine + "\n", "utf8");
+import { mkdirSync as kestrelMk, writeFileSync as kestrelWr } from "node:fs";
+const kestrelDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+const kestrelLine = "By October 2027, OFAC sanctions an AI wallet holding 800 BTC — and it hires a human lawyer, paid in Bitcoin, to appeal itself.";
+kestrelMk(kestrelDir, { recursive: true });
+kestrelWr(`${kestrelDir}/entry.txt`, kestrelLine + "\n", "utf8");
